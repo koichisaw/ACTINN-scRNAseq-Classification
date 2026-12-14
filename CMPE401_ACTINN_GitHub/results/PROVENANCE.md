@@ -1,0 +1,3 @@
+These reported results come from the student's Colab screenshots, supplied earlier in the conversation. The PNG files and two `.pt` checkpoints were extracted from the user's original `CMPE401_results.zip` without modification. `model_comparison.csv` is a transcription of the four displayed rounded metric rows; it is not a fresh recomputation. `ACTINN_GSE224259_predictions.csv` comes from the user's archive and contains predictions, not verified ground truth.
+
+`fine_tuning_history.csv`, serialized Random Forest/SVM checkpoints, and the original full Colab notebook were not in that archive. The pipeline script is newly organized code for reproducible reruns and needs the prepared mouse features/metadata in `data/mouse_split.npz`.
