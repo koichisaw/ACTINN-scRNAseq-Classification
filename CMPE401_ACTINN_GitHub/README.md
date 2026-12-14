@@ -2,9 +2,9 @@
 
 **CMPE 401 self-defined project · Koichi Saw · UBC Okanagan · 2026**
 
-An open-source ACTINN multilayer perceptron (MLP) was reproduced on its bundled immune-cell example data, then evaluated and adapted for **mouse spleen immune-cell classification** using labeled Tabula Muris Senis data. We compared the original network, a fine-tuned network, Random Forest, and RBF-kernel SVM.
+An open-source ACTINN multilayer perceptron (MLP) was reproduced on its bundled immune-cell example data, then evaluated and adapted for **mouse spleen immune-cell classification** using labeled Tabula Muris Senis data. This project compares the original network, a fine-tuned network, Random Forest, and RBF-kernel SVM.
 
-> **Evaluation caveat:** The mouse results below are on a **mouse-disjoint validation partition** that was also used for checkpoint selection, **not an untouched independent test set**. They should not be presented as unbiased final test performance. The original ACTINN example accuracy comes from a separate random split of its example data. The full original Colab notebook and raw mouse feature/metadata export were not part of the supplied archive; this repository supplies a clean runnable implementation but a line-by-line audit of the original data-processing workflow remains necessary.
+> **Evaluation caveat:** The mouse results below are on a **mouse-disjoint validation partition** that was also used for checkpoint selection, **not an untouched independent test set**. They should not be presented as unbiased final test performance. The original ACTINN example accuracy comes from a separate random split of its example data. The repository includes a reconstructed implementation of the documented workflow. The processed mouse feature matrix and metadata export are not included; exact numerical reproducibility and the full preprocessing workflow have not been independently verified.
 
 ## Results
 
@@ -35,7 +35,7 @@ The key observed change was improved T-cell recall: **49/179 (27.4%)** for origi
 4. Fine-tune the **last two `Linear` layers**, freezing the first two. Use Adam (`lr=0.0001`), class-weighted cross-entropy (square-root inverse class frequency among observed training classes), 64-cell batches, and 20 epochs. Choose weights using validation macro F1.
 5. Train Random Forest (200 trees, balanced weights) and RBF SVM (C=1, balanced weights) on the same mouse training matrix. Report accuracy, four-class macro F1, balanced accuracy, and confusion matrices on the same mouse validation matrix.
 
-The repository script implements this experimental design based on the documented workflow. Because the original notebook was not supplied, an identical numerical result upon rerun is **not guaranteed** without matching the original feature preparation, class mapping, library versions, and random state. The saved checkpoints and plotted historical results were supplied by the project author.
+The repository script reconstructs the experimental design from the documented workflow. The reported results and saved checkpoints are from the original experiments, not a verified rerun of this script. Exact numerical reproduction requires matching the original feature preparation, class mapping, library versions, and random state.
 
 ## Repository layout
 
@@ -65,12 +65,12 @@ CMPE401_ACTINN_GitHub/
 Use Python 3.10+ (3.11 recommended). In a Colab code cell:
 
 ```python
-!git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-%cd YOUR_REPO
+!git clone https://github.com/koichisaw/ACTINN-scRNAseq-Classification.git
+%cd ACTINN-scRNAseq-Classification/CMPE401_ACTINN_GitHub
 %pip install -r requirements.txt
 ```
 
-Replace the placeholder repository URL with your actual GitHub link after uploading. For local use:
+For local use, run the following command from the `CMPE401_ACTINN_GitHub` directory:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -125,17 +125,17 @@ Existing `.pt` files are model artifacts and should be loaded **only from truste
 - **GSE224259:** unlabeled external prediction dataset; the included CSV reports predictions but is **not** an independent accuracy evaluation.
 - **GSE303787:** iPSC-derived spinal neural-cell expression profiles, investigated separately; **not used** for the reported mouse immune-cell model evaluation. https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE303787
 
-For large source data, use upstream repositories instead of committing copies to GitHub; record download accession/version and metadata used for analysis.
+Large source datasets are available from their upstream repositories. Recording the exact release and metadata used is necessary for reproducibility.
 
 ## Scope and future work
 
-The current experiments evaluate immune-cell annotation across datasets, including mouse fine-tuning. They do **not** demonstrate a validated iPSC/spinal neural-cell classifier. Future work could recover barcode-level neural-cell annotations for GSE303787, perform neural cell-type classification with properly separated biological replicates, and benchmark an adapted architecture. This was discussed as a possible directed-studies extension.
+The current experiments evaluate immune-cell annotation across datasets, including mouse fine-tuning. They do **not** demonstrate a validated iPSC/spinal neural-cell classifier. Future work could recover barcode-level neural-cell annotations for GSE303787, perform neural cell-type classification with properly separated biological replicates, and benchmark an adapted architecture.
 
 ## Citation and attribution
 
 - Ma, F. & Pellegrini, M. (2020). **ACTINN: automated identification of cell types in single cell RNA sequencing.** *Bioinformatics*, 36(2), 533–538. https://doi.org/10.1093/bioinformatics/btz592
-- The architecture in `src/actinn_model.py` follows the publicly available ACTINN-PyTorch design. Credit the original ACTINN authors and the PyTorch repository authors when publishing or submitting the code. Check and comply with the upstream repositories' licenses before redistributing adapted implementation code.
+- The architecture in `src/actinn_model.py` follows the publicly available ACTINN-PyTorch design. Credit for the original architecture and reference implementation belongs to the respective ACTINN and ACTINN-PyTorch authors. Adapted code remains subject to applicable upstream license terms.
 
 ## Academic integrity / project status
 
-This project reproduces and adapts an open-source architecture rather than claiming invention of a new neural-network design. Disclose any use of AI assistance in coding or documentation according to the course's requirements. The specific historical experiment files are supplied by the student; source-data export, independent-test validation, and full preprocessing audit are not yet included in this package.
+This project reproduces and adapts an open-source architecture rather than introducing a new neural-network design. AI assistance was used in preparing repository documentation and organizing and reconstructing the repository implementation. The reported experimental results are from the original runs. The processed source-data export, independent-test validation, and full preprocessing audit remain outstanding.
