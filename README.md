@@ -1,7 +1,34 @@
-# Data folder
+# CMPE 401 — Self-Defined Project: ACTINN
 
-The required `mouse_split.npz` is **not** included because the original per-cell feature matrix, labels and mouse metadata were not in the supplied results ZIP. See `../notebooks/export_mouse_split.py` to export it from the original Colab runtime.
+Koichi Saw | University of British Columbia Okanagan
 
-If the Colab runtime was reset, re-create the input features from the raw source using the exact gene order and scaling parameters in `models/ACTINN_immune_baseline.pt`; recover the original mouse metadata and group split. Do **not** reconstruct labels or mouse IDs from model predictions.
+## Project Overview
 
-Document the original raw download/accession, species/gene mapping, filtering, and preprocessing before asserting an exact reproducibility result.
+This project investigates cross-dataset generalization and transfer learning for immune cell classification using single-cell RNA sequencing (scRNA-seq) data and a PyTorch implementation of ACTINN.
+
+## Complete Project
+
+[Access the project documentation, source code, trained models, and experimental results](./CMPE401_ACTINN_GitHub/)
+
+## Key Results
+
+| Model | Validation Accuracy | Macro F1 |
+|---|---:|---:|
+| Original ACTINN | 86.41% | 56.45% |
+| Random Forest | 99.05% | 93.63% |
+| SVM | 99.24% | 95.23% |
+| Fine-tuned ACTINN | 99.43% | 97.43% |
+
+## Conclusion
+
+Fine-tuning improved classification performance on the target dataset, particularly for previously misclassified immune cell populations.
+
+Results are based on mouse-level held-out validation, not an independent final test. The original input matrix is not included, and exact reproducibility has not been independently verified.
+
+## Project Resources
+
+- [Detailed README](./CMPE401_ACTINN_GitHub/README.md)
+- [Source code](./CMPE401_ACTINN_GitHub/src/)
+- [Trained models](./CMPE401_ACTINN_GitHub/models/)
+- [Experimental results](./CMPE401_ACTINN_GitHub/results/)
+- [Data preparation](./CMPE401_ACTINN_GitHub/data/)
